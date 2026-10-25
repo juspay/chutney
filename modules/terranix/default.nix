@@ -48,6 +48,17 @@ in
         description = "Allow HTTPS";
         from_port = 443;
         to_port = 443;
+        cidr_blocks = [
+          # Office account NAT IPs
+          "3.108.29.20/32"
+          "3.6.229.76/32"
+          "3.108.38.222/32"
+          # VPN IPs
+          "3.7.40.245/32"
+          "13.232.74.226/32"
+          "65.1.52.128/32"
+        ];
+        ipv6_cidr_blocks = [ ]; # Override the inherited public IPv6 access.
       }
       {
         description = "Allow SSH";
