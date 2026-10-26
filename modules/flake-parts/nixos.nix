@@ -27,7 +27,7 @@ in
       # Autowire from terranix config
       ({ terranix-cfg, ... }: {
         services.atticd.settings.storage = {
-          bucket = terranix-cfg.resource.aws_s3_bucket.chutney_attic_cache.bucket;
+          bucket = terranix-cfg.resource.aws_s3_bucket.chutney_attic_cache_new.bucket;
           region = terranix-cfg.provider.aws.region;
           type = "s3";
         };

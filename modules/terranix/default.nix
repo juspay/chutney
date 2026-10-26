@@ -125,11 +125,23 @@ in
     allocation_id = "\${aws_eip.chutney.id}";
   };
 
-  # Storage backend
+  # Old storage backend: kept for rollback/reference, not used by atticd.
+  # Terraform must never delete it.
   resource.aws_s3_bucket.chutney_attic_cache = {
     bucket = "chutney-attic-cache-1";
     # Destroy bucket despite it being non-empty
-    force_destroy = true;
+    force_destroy = false;
+    lifecycle.prevent_destroy = true;
+    tags = {
+      Name = "chutney-attic-cache-old";
+    };
+  };
+
+  # Storage backend
+  resource.aws_s3_bucket.chutney_attic_cache_new = {
+    bucket = "chutney-attic-cache-2";
+    # Destroy bucket despite it being non-empty
+    force_destroy = false;
     tags = {
       Name = "chutney-attic-cache";
     };
@@ -154,7 +166,7 @@ in
   };
 
   resource.aws_s3_bucket_policy.allow_chutney = {
-    bucket = "\${aws_s3_bucket.chutney_attic_cache.id}";
+    bucket = "\${aws_s3_bucket.chutney_attic_cache_new.id}";
     policy = "\${data.aws_iam_policy_document.allow_chutney.json}";
   };
 
@@ -168,8 +180,8 @@ in
       actions = [ "s3:GetObject" "s3:PutObject" "s3:DeleteObject" "s3:ListBucket" ];
 
       resources = [
-        "\${aws_s3_bucket.chutney_attic_cache.arn}"
-        "\${aws_s3_bucket.chutney_attic_cache.arn}/*"
+        "\${aws_s3_bucket.chutney_attic_cache_new.arn}"
+        "\${aws_s3_bucket.chutney_attic_cache_new.arn}/*"
       ];
     };
   };
