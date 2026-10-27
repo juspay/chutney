@@ -57,6 +57,10 @@ in
           "3.7.40.245/32"
           "13.232.74.226/32"
           "65.1.52.128/32"
+          # Data team
+          "3.6.240.10/32"
+          "3.6.76.130/32"
+          "13.127.37.230/32"
         ];
         ipv6_cidr_blocks = [ ]; # Override the inherited public IPv6 access.
       }
