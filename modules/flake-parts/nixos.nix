@@ -34,7 +34,7 @@ in
       })
 
       # Configure secrets
-      ({ config, ... }: {
+      ({ config, domain-name, ... }: {
         age.secrets = {
           "attic/env.age" = {
             owner = config.services.atticd.user;
@@ -45,6 +45,18 @@ in
           "acme/cloudflare-nixos-asia.age".file = ../../secrets/acme/cloudflare-nixos-asia.age;
         };
         services.atticd.environmentFile = config.age.secrets."attic/env.age".path;
+
+        # Issue and renew the cache.nixos.asia certificate with the DNS-01 challenge (Cloudflare), so ACME no
+        # longer needs port 80. NOTE: changing `dnsProvider` makes the next run issue a fresh certificate.
+        # cache.nixos-asia.org is not in this Cloudflare account and keeps the HTTP challenge (see attic.nix).
+        security.acme.certs.${domain-name} = {
+          dnsProvider = "cloudflare";
+          credentialFiles.CLOUDFLARE_DNS_API_TOKEN_FILE =
+            config.age.secrets."acme/cloudflare-nixos-asia.age".path;
+        };
+        # Required with dnsProvider: otherwise the nginx module forces the HTTP-challenge webroot back on,
+        # and the ACME module's "exactly one of dnsProvider/webroot/..." assertion fails the build.
+        services.nginx.virtualHosts.${domain-name}.acmeRoot = null;
       })
     ];
   };
