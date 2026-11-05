@@ -21,4 +21,6 @@ in
   "attic/oss-push-token.age".publicKeys = admins;
   # AWS CLI config for developers: decrypted to `.aws/config` by `just aws-login`.
   "aws/config.age".publicKeys = admins;
+  # Cloudflare API token for ACME DNS-01 (zone nixos.asia: Zone:Read + DNS:Edit). Decrypted on chutney and handed to the acme service.
+  "acme/cloudflare-nixos-asia.age".publicKeys = admins ++ [ chutney ];
 }

@@ -40,6 +40,9 @@ in
             owner = config.services.atticd.user;
             file = ../../secrets/attic/env.age;
           };
+          # Cloudflare API token for ACME DNS-01 (zone nixos.asia). Default permissions (root only):
+          # systemd reads it as root and hands it to the acme service via `credentialFiles`.
+          "acme/cloudflare-nixos-asia.age".file = ../../secrets/acme/cloudflare-nixos-asia.age;
         };
         services.atticd.environmentFile = config.age.secrets."attic/env.age".path;
       })
