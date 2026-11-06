@@ -40,11 +40,6 @@ in
     vpc_id = "\${aws_vpc.chutney.id}";
     ingress = map mkSecurityGroupRule [
       {
-        description = "Allow HTTP";
-        from_port = 80;
-        to_port = 80;
-      }
-      {
         description = "Allow HTTPS";
         from_port = 443;
         to_port = 443;
