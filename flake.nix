@@ -1,7 +1,7 @@
 {
   nixConfig = {
     extra-substituters = "https://cache.nixos.asia/oss";
-    extra-trusted-public-keys = "oss:KO872wNJkCDgmGN3xy9dT89WAhvv13EiKncTtHDItVU=";
+    extra-trusted-public-keys = "oss:vnYl5lIQerUxjM2Pz0UsA2eqNCj1iDfpydjmkWwOuvk=";
   };
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
