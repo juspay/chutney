@@ -59,6 +59,7 @@ in
           "51.24.73.15/32"
           "18.132.44.226/32"
           "51.200.0.227/32"
+          "13.235.85.36/32"
         ];
         ipv6_cidr_blocks = [ ]; # Override the inherited public IPv6 access.
       }
