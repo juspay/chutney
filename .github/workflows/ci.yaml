@@ -5,6 +5,10 @@ on:
       - main
       - ci/**
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   nix:
     runs-on: ${{ matrix.system }}
@@ -13,7 +17,9 @@ jobs:
         system: [ x86_64-linux, aarch64-linux ]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: attic login
         run: attic login chutney https://cache.nixos.asia ${{ secrets.ATTIC_LOGIN_TOKEN }}
       - name: om show
