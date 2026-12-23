@@ -66,6 +66,9 @@ in
           "43.204.247.234/32"
           # hypercredit 
           "43.204.91.10/32"
+          # jusbiz
+          "13.203.55.34/32"
+          "13.202.212.115/32"
         ];
         ipv6_cidr_blocks = [ ]; # Override the inherited public IPv6 access.
       }
